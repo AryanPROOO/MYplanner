@@ -1,0 +1,454 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Level Up Animation */
+.levelUpOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.3), rgba(0, 0, 0, 0.95));
+    backdrop-filter: blur(10px);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.levelUpCard {
+    text-align: center;
+    animation: levelUpBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.levelUpIcon {
+    color: #fbbf24;
+    filter: drop-shadow(0 0 50px #fbbf24) drop-shadow(0 0 100px #fbbf24);
+    animation: starSpin 1s ease-out;
+}
+
+.levelUpCard h2 {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #fbbf24);
+    background-size: 200% 200%;
+    animation: shimmer 1s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 1rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.levelUpCard p {
+    color: var(--accent-tertiary);
+    font-size: 1.5rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* Level Section - Gaming Style */
+.levelSection {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(14, 165, 233, 0.2));
+    padding: 1.25rem;
+    border-radius: 0;
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    border: 2px solid rgba(59, 130, 246, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.levelSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: scanline 3s linear infinite;
+}
+
+.levelBadge {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 30px rgba(251, 191, 36, 0.5),
+        0 0 60px rgba(251, 191, 36, 0.3);
+    position: relative;
+    animation: badgeFloat 3s ease-in-out infinite;
+}
+
+.levelBadge::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), transparent);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.levelNumber {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.levelLabel {
+    font-family: var(--font-display);
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    z-index: 1;
+}
+
+.xpInfo {
+    flex: 1;
+}
+
+.xpHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.xpLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #fbbf24;
+    font-size: 0.9rem;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.xpProgress {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+}
+
+.xpBar {
+    height: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    position: relative;
+}
+
+.xpFill {
+    height: 100%;
+    background: linear-gradient(90deg, #fbbf24, #f97316, #fbbf24);
+    background-size: 200% 100%;
+    animation: xpShimmer 2s linear infinite;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    position: relative;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+.xpFill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 6px 6px 0 0;
+}
+
+/* Stats Grid - Game Style */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.statCard {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.statCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.statCard:hover {
+    transform: translateX(5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.statCard:hover::before {
+    box-shadow: 0 0 15px currentColor;
+}
+
+.statIcon {
+    width: 44px;
+    height: 44px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.statIcon.study {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+.statIcon.tasks {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.statIcon.streak {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+}
+
+.statIcon.achievements {
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.statInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.statValue {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.statLabel {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Achievements Section - Trophy Case */
+.achievementsSection {
+    margin-top: 0.75rem;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--accent-tertiary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.achievementsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.achievement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    transition: all 0.3s ease;
+    cursor: default;
+    position: relative;
+}
+
+.achievement.unlocked {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.3));
+    border: none;
+    animation: achievementGlow 2s ease-in-out infinite;
+}
+
+.achievement.unlocked:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.achievement.locked {
+    background: rgba(255, 255, 255, 0.03);
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+.achievementIcon {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+.achievementName {
+    font-size: 0.55rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.2;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes levelUpBounce {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes starSpin {
+    0% {
+        transform: rotate(0deg) scale(0);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.5);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes xpShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes scanline {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+@keyframes badgeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+@keyframes achievementGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .statsGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .achievementsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .levelBadge {
+        width: 60px;
+        height: 60px;
+    }
+
+    .levelNumber {
+        font-size: 1.5rem;
+    }
+}
